@@ -1,0 +1,361 @@
+pitcher,pitcher_bot,at_bats,woba
+misiorowski,equilibrium,50,0.16920984551705487
+misiorowski,equilibrium,100,0.169209845516264
+misiorowski,equilibrium,150,0.16920984551639098
+misiorowski,equilibrium,200,0.16920984551635046
+misiorowski,equilibrium,250,0.16920984551639098
+misiorowski,equilibrium,300,0.169209845517264
+misiorowski,equilibrium,350,0.16920984551726403
+misiorowski,equilibrium,400,0.16920984551706814
+misiorowski,equilibrium,450,0.16920984551806026
+misiorowski,equilibrium,500,0.1692098455167558
+misiorowski,equilibrium,550,0.16920984551565002
+misiorowski,equilibrium,600,0.16920984551565002
+misiorowski,equilibrium,650,0.16920984551565002
+misiorowski,equilibrium,700,0.16920984551582777
+misiorowski,equilibrium,750,0.16920984551717672
+misiorowski,equilibrium,800,0.1692098455171767
+misiorowski,equilibrium,850,0.1692098455171767
+misiorowski,equilibrium,900,0.16920984551582777
+misiorowski,equilibrium,950,0.16920984551698165
+misiorowski,equilibrium,1000,0.16920984551564996
+misiorowski,equilibrium,1050,0.16920984551565002
+misiorowski,equilibrium,1100,0.16920984551564996
+misiorowski,equilibrium,1150,0.16920984551565002
+misiorowski,equilibrium,1200,0.16920984551564736
+misiorowski,equilibrium,1250,0.16920984551564736
+misiorowski,equilibrium,1300,0.1699980351811079
+misiorowski,equilibrium,1350,0.1699980351811101
+misiorowski,equilibrium,1400,0.16920984551565005
+misiorowski,equilibrium,1450,0.16920984551565002
+misiorowski,equilibrium,1500,0.16920984551565002
+misiorowski,equilibrium,1550,0.1699980351811079
+misiorowski,equilibrium,1600,0.16999803518110793
+misiorowski,equilibrium,1650,0.1699980351812855
+misiorowski,equilibrium,1700,0.16999803518110787
+misiorowski,equilibrium,1750,0.16999803518128548
+misiorowski,equilibrium,1800,0.16999803518110787
+misiorowski,equilibrium,1850,0.16999803518110793
+misiorowski,equilibrium,1900,0.1699980351811079
+misiorowski,equilibrium,1950,0.16999803518110793
+misiorowski,equilibrium,2000,0.16999803518110787
+misiorowski,real tendencies,50,0.25128373561267325
+misiorowski,real tendencies,100,0.25430803319828876
+misiorowski,real tendencies,150,0.2515308716240171
+misiorowski,real tendencies,200,0.25128373561267325
+misiorowski,real tendencies,250,0.25153087162401727
+misiorowski,real tendencies,300,0.25153087162401727
+misiorowski,real tendencies,350,0.2515308716240173
+misiorowski,real tendencies,400,0.25128373561267325
+misiorowski,real tendencies,450,0.2515308716240173
+misiorowski,real tendencies,500,0.2515308716240173
+misiorowski,real tendencies,550,0.2515308716240173
+misiorowski,real tendencies,600,0.25153087162401727
+misiorowski,real tendencies,650,0.25153087162401727
+misiorowski,real tendencies,700,0.2515308716240173
+misiorowski,real tendencies,750,0.25153087162401727
+misiorowski,real tendencies,800,0.25493306861866943
+misiorowski,real tendencies,850,0.25493306861866954
+misiorowski,real tendencies,900,0.25493306861866943
+misiorowski,real tendencies,950,0.25493306861866954
+misiorowski,real tendencies,1000,0.25493306861866943
+misiorowski,real tendencies,1050,0.25493306861866954
+misiorowski,real tendencies,1100,0.25493306861866954
+misiorowski,real tendencies,1150,0.25493306861866954
+misiorowski,real tendencies,1200,0.25493306861866954
+misiorowski,real tendencies,1250,0.2549330686186696
+misiorowski,real tendencies,1300,0.25493306861866943
+misiorowski,real tendencies,1350,0.2549330686186695
+misiorowski,real tendencies,1400,0.25493306861866954
+misiorowski,real tendencies,1450,0.25493306861866954
+misiorowski,real tendencies,1500,0.25493306861866954
+misiorowski,real tendencies,1550,0.2549330686186696
+misiorowski,real tendencies,1600,0.25493306861866943
+misiorowski,real tendencies,1650,0.25493306861866954
+misiorowski,real tendencies,1700,0.25493306861866954
+misiorowski,real tendencies,1750,0.25493306861866943
+misiorowski,real tendencies,1800,0.2549330686186696
+misiorowski,real tendencies,1850,0.2549330686186696
+misiorowski,real tendencies,1900,0.2549330686186697
+misiorowski,real tendencies,1950,0.25493306861866954
+misiorowski,real tendencies,2000,0.25493306861866943
+misiorowski,predictable,50,0.17089613394579295
+misiorowski,predictable,100,0.177559251972261
+misiorowski,predictable,150,0.17755925197226097
+misiorowski,predictable,200,0.17755925197226102
+misiorowski,predictable,250,0.17755925197226097
+misiorowski,predictable,300,0.17755925197226102
+misiorowski,predictable,350,0.177559251972261
+misiorowski,predictable,400,0.17755925197226102
+misiorowski,predictable,450,0.17856690042858456
+misiorowski,predictable,500,0.17856690042858456
+misiorowski,predictable,550,0.17856690042858456
+misiorowski,predictable,600,0.17856690042858459
+misiorowski,predictable,650,0.17856690042858459
+misiorowski,predictable,700,0.17856690042858456
+misiorowski,predictable,750,0.17856690042858456
+misiorowski,predictable,800,0.17856690042858459
+misiorowski,predictable,850,0.17856690042858456
+misiorowski,predictable,900,0.17988023316119484
+misiorowski,predictable,950,0.17988023316119484
+misiorowski,predictable,1000,0.17856690042858459
+misiorowski,predictable,1050,0.17988023316119484
+misiorowski,predictable,1100,0.17988023316119484
+misiorowski,predictable,1150,0.17988023316119484
+misiorowski,predictable,1200,0.17988023316119484
+misiorowski,predictable,1250,0.17988023316119484
+misiorowski,predictable,1300,0.17988023316119484
+misiorowski,predictable,1350,0.17988023316119486
+misiorowski,predictable,1400,0.17988023316119484
+misiorowski,predictable,1450,0.17988023316119484
+misiorowski,predictable,1500,0.17988023316119484
+misiorowski,predictable,1550,0.17988023316119484
+misiorowski,predictable,1600,0.17988023316119484
+misiorowski,predictable,1650,0.17988023316119484
+misiorowski,predictable,1700,0.17988023316119484
+misiorowski,predictable,1750,0.17988023316119484
+misiorowski,predictable,1800,0.17988023316119484
+misiorowski,predictable,1850,0.17988023316119484
+misiorowski,predictable,1900,0.17988023316119484
+misiorowski,predictable,1950,0.17988023316119478
+misiorowski,predictable,2000,0.17988023316119484
+eovaldi,equilibrium,50,0.24766579277408385
+eovaldi,equilibrium,100,0.2454943504548857
+eovaldi,equilibrium,150,0.2485368539889275
+eovaldi,equilibrium,200,0.24549435045444395
+eovaldi,equilibrium,250,0.24549435045444395
+eovaldi,equilibrium,300,0.24549435045444395
+eovaldi,equilibrium,350,0.24853685398878125
+eovaldi,equilibrium,400,0.24853685398878125
+eovaldi,equilibrium,450,0.24853685398878123
+eovaldi,equilibrium,500,0.24853685398876327
+eovaldi,equilibrium,550,0.2485368539887636
+eovaldi,equilibrium,600,0.2485368539887636
+eovaldi,equilibrium,650,0.24853685398877046
+eovaldi,equilibrium,700,0.2485368539887733
+eovaldi,equilibrium,750,0.2485368539887636
+eovaldi,equilibrium,800,0.24853685398877046
+eovaldi,equilibrium,850,0.24853685398877046
+eovaldi,equilibrium,900,0.24853685398877046
+eovaldi,equilibrium,950,0.24853685398877046
+eovaldi,equilibrium,1000,0.2485368539887636
+eovaldi,equilibrium,1050,0.2485368539887636
+eovaldi,equilibrium,1100,0.24853685398877046
+eovaldi,equilibrium,1150,0.24853685398877046
+eovaldi,equilibrium,1200,0.24853685398877046
+eovaldi,equilibrium,1250,0.2485368539887636
+eovaldi,equilibrium,1300,0.2485368539887636
+eovaldi,equilibrium,1350,0.24853685398871872
+eovaldi,equilibrium,1400,0.24853685398871508
+eovaldi,equilibrium,1450,0.2485368539887191
+eovaldi,equilibrium,1500,0.24853685398871508
+eovaldi,equilibrium,1550,0.2485368539887147
+eovaldi,equilibrium,1600,0.24853685398871467
+eovaldi,equilibrium,1650,0.24853685398870345
+eovaldi,equilibrium,1700,0.2485368539887007
+eovaldi,equilibrium,1750,0.2485368539887007
+eovaldi,equilibrium,1800,0.2485368539887007
+eovaldi,equilibrium,1850,0.24853685398870345
+eovaldi,equilibrium,1900,0.2485368539887035
+eovaldi,equilibrium,1950,0.2485368539887147
+eovaldi,equilibrium,2000,0.24853685398871472
+eovaldi,real tendencies,50,0.32789730484086227
+eovaldi,real tendencies,100,0.3256559621051833
+eovaldi,real tendencies,150,0.3256559621051834
+eovaldi,real tendencies,200,0.32778725981269746
+eovaldi,real tendencies,250,0.3256559621051834
+eovaldi,real tendencies,300,0.32778725981269746
+eovaldi,real tendencies,350,0.32778725981269746
+eovaldi,real tendencies,400,0.32778725981269746
+eovaldi,real tendencies,450,0.32778725981269746
+eovaldi,real tendencies,500,0.3277872598126976
+eovaldi,real tendencies,550,0.32778725981269746
+eovaldi,real tendencies,600,0.32778725981269746
+eovaldi,real tendencies,650,0.32778725981269746
+eovaldi,real tendencies,700,0.3277872598126976
+eovaldi,real tendencies,750,0.32778725981269746
+eovaldi,real tendencies,800,0.32778725981269746
+eovaldi,real tendencies,850,0.32778725981269746
+eovaldi,real tendencies,900,0.32778725981269746
+eovaldi,real tendencies,950,0.32778725981269746
+eovaldi,real tendencies,1000,0.32778725981269746
+eovaldi,real tendencies,1050,0.32778725981269746
+eovaldi,real tendencies,1100,0.32789730484086227
+eovaldi,real tendencies,1150,0.32789730484086227
+eovaldi,real tendencies,1200,0.3278973048408622
+eovaldi,real tendencies,1250,0.32789730484086227
+eovaldi,real tendencies,1300,0.32789730484086227
+eovaldi,real tendencies,1350,0.32789730484086227
+eovaldi,real tendencies,1400,0.32789730484086227
+eovaldi,real tendencies,1450,0.32789730484086227
+eovaldi,real tendencies,1500,0.32789730484086227
+eovaldi,real tendencies,1550,0.32789730484086227
+eovaldi,real tendencies,1600,0.32789730484086227
+eovaldi,real tendencies,1650,0.32789730484086227
+eovaldi,real tendencies,1700,0.3278973048408622
+eovaldi,real tendencies,1750,0.32789730484086227
+eovaldi,real tendencies,1800,0.3278973048408624
+eovaldi,real tendencies,1850,0.32789730484086227
+eovaldi,real tendencies,1900,0.32789730484086227
+eovaldi,real tendencies,1950,0.32789730484086227
+eovaldi,real tendencies,2000,0.32789730484086227
+eovaldi,predictable,50,0.29961782855382835
+eovaldi,predictable,100,0.2996178285538284
+eovaldi,predictable,150,0.2996178285538284
+eovaldi,predictable,200,0.2996178285538284
+eovaldi,predictable,250,0.2996178285538284
+eovaldi,predictable,300,0.2996178285538284
+eovaldi,predictable,350,0.2996178285538284
+eovaldi,predictable,400,0.29961782855382835
+eovaldi,predictable,450,0.30145512294467
+eovaldi,predictable,500,0.30145512294467
+eovaldi,predictable,550,0.30145512294467
+eovaldi,predictable,600,0.2996178285538284
+eovaldi,predictable,650,0.2996178285538284
+eovaldi,predictable,700,0.30145512294467
+eovaldi,predictable,750,0.30145512294467
+eovaldi,predictable,800,0.30145512294467
+eovaldi,predictable,850,0.30145512294467
+eovaldi,predictable,900,0.30145512294467
+eovaldi,predictable,950,0.30145512294467
+eovaldi,predictable,1000,0.30145512294467
+eovaldi,predictable,1050,0.30145512294467
+eovaldi,predictable,1100,0.30145512294467
+eovaldi,predictable,1150,0.30145512294467
+eovaldi,predictable,1200,0.30145512294467
+eovaldi,predictable,1250,0.30145512294467
+eovaldi,predictable,1300,0.30145512294467
+eovaldi,predictable,1350,0.30145512294467
+eovaldi,predictable,1400,0.30145512294467
+eovaldi,predictable,1450,0.30145512294467
+eovaldi,predictable,1500,0.30145512294467
+eovaldi,predictable,1550,0.30145512294467
+eovaldi,predictable,1600,0.30145512294467
+eovaldi,predictable,1650,0.30145512294467
+eovaldi,predictable,1700,0.30145512294467
+eovaldi,predictable,1750,0.30145512294467
+eovaldi,predictable,1800,0.30145512294467
+eovaldi,predictable,1850,0.301777755780226
+eovaldi,predictable,1900,0.301777755780226
+eovaldi,predictable,1950,0.301777755780226
+eovaldi,predictable,2000,0.301777755780226
+griffin,equilibrium,50,0.2315215060499294
+griffin,equilibrium,100,0.2448296457615078
+griffin,equilibrium,150,0.24482964576148977
+griffin,equilibrium,200,0.24482964576148977
+griffin,equilibrium,250,0.24836479632215466
+griffin,equilibrium,300,0.24836479632255018
+griffin,equilibrium,350,0.24836479632232175
+griffin,equilibrium,400,0.2483647963223971
+griffin,equilibrium,450,0.24836479632239702
+griffin,equilibrium,500,0.2483647963223971
+griffin,equilibrium,550,0.24836479632239702
+griffin,equilibrium,600,0.2483647963223971
+griffin,equilibrium,650,0.248364796322397
+griffin,equilibrium,700,0.248364796322397
+griffin,equilibrium,750,0.24836479632238911
+griffin,equilibrium,800,0.24836479632238917
+griffin,equilibrium,850,0.24836479632233352
+griffin,equilibrium,900,0.24836479632242367
+griffin,equilibrium,950,0.24836479632240874
+griffin,equilibrium,1000,0.24836479632233355
+griffin,equilibrium,1050,0.24836479632233355
+griffin,equilibrium,1100,0.2483647963223484
+griffin,equilibrium,1150,0.2483647963223484
+griffin,equilibrium,1200,0.24836479632234837
+griffin,equilibrium,1250,0.24836479632234837
+griffin,equilibrium,1300,0.2483647963223365
+griffin,equilibrium,1350,0.24836479632233352
+griffin,equilibrium,1400,0.2483647963223484
+griffin,equilibrium,1450,0.24836479632234845
+griffin,equilibrium,1500,0.2483647963223484
+griffin,equilibrium,1550,0.24836479632234834
+griffin,equilibrium,1600,0.24836479632234834
+griffin,equilibrium,1650,0.24836479632242375
+griffin,equilibrium,1700,0.24836479632234837
+griffin,equilibrium,1750,0.2483647963223484
+griffin,equilibrium,1800,0.24836479632234834
+griffin,equilibrium,1850,0.24836479632234104
+griffin,equilibrium,1900,0.24836479632234104
+griffin,equilibrium,1950,0.24836479632234096
+griffin,equilibrium,2000,0.24836479632234104
+griffin,real tendencies,50,0.3140731436452476
+griffin,real tendencies,100,0.31517114065753016
+griffin,real tendencies,150,0.31109255069547925
+griffin,real tendencies,200,0.3151711406575301
+griffin,real tendencies,250,0.314230279631557
+griffin,real tendencies,300,0.314230279631557
+griffin,real tendencies,350,0.314230279631557
+griffin,real tendencies,400,0.31517114065753016
+griffin,real tendencies,450,0.31559119803526064
+griffin,real tendencies,500,0.31517114065753016
+griffin,real tendencies,550,0.31559119803526064
+griffin,real tendencies,600,0.31559119803526064
+griffin,real tendencies,650,0.31559119803526064
+griffin,real tendencies,700,0.31559119803526064
+griffin,real tendencies,750,0.31559119803526064
+griffin,real tendencies,800,0.31423027963155686
+griffin,real tendencies,850,0.31517114065753016
+griffin,real tendencies,900,0.31559119803526064
+griffin,real tendencies,950,0.3155911980352607
+griffin,real tendencies,1000,0.31559119803526064
+griffin,real tendencies,1050,0.31559119803526064
+griffin,real tendencies,1100,0.31559119803526064
+griffin,real tendencies,1150,0.31559119803526064
+griffin,real tendencies,1200,0.31559119803526064
+griffin,real tendencies,1250,0.31559119803526064
+griffin,real tendencies,1300,0.31559119803526064
+griffin,real tendencies,1350,0.31559119803526064
+griffin,real tendencies,1400,0.31559119803526064
+griffin,real tendencies,1450,0.31559119803526064
+griffin,real tendencies,1500,0.31559119803526064
+griffin,real tendencies,1550,0.31559119803526064
+griffin,real tendencies,1600,0.31559119803526064
+griffin,real tendencies,1650,0.31559119803526064
+griffin,real tendencies,1700,0.31559119803526064
+griffin,real tendencies,1750,0.31559119803526064
+griffin,real tendencies,1800,0.31559119803526064
+griffin,real tendencies,1850,0.31559119803526064
+griffin,real tendencies,1900,0.31559119803526064
+griffin,real tendencies,1950,0.31559119803526064
+griffin,real tendencies,2000,0.3155911980352607
+griffin,predictable,50,0.30237957873378124
+griffin,predictable,100,0.31014005819053525
+griffin,predictable,150,0.31014005819053525
+griffin,predictable,200,0.3101400581905352
+griffin,predictable,250,0.31014005819053525
+griffin,predictable,300,0.31014005819053525
+griffin,predictable,350,0.3101400581905352
+griffin,predictable,400,0.31014005819053525
+griffin,predictable,450,0.31014005819053525
+griffin,predictable,500,0.31014005819053525
+griffin,predictable,550,0.31014005819053525
+griffin,predictable,600,0.31014005819053525
+griffin,predictable,650,0.31014005819053525
+griffin,predictable,700,0.31014005819053525
+griffin,predictable,750,0.3103244982201485
+griffin,predictable,800,0.3103244982201485
+griffin,predictable,850,0.3103244982201485
+griffin,predictable,900,0.3103244982201485
+griffin,predictable,950,0.3103244982201485
+griffin,predictable,1000,0.3103244982201485
+griffin,predictable,1050,0.3103244982201485
+griffin,predictable,1100,0.3103244982201485
+griffin,predictable,1150,0.3103244982201485
+griffin,predictable,1200,0.3103244982201485
+griffin,predictable,1250,0.3103244982201485
+griffin,predictable,1300,0.3103244982201485
+griffin,predictable,1350,0.3103244982201485
+griffin,predictable,1400,0.3103244982201485
+griffin,predictable,1450,0.3103244982201485
+griffin,predictable,1500,0.3103244982201485
+griffin,predictable,1550,0.3103244982201485
+griffin,predictable,1600,0.3103244982201485
+griffin,predictable,1650,0.3103244982201485
+griffin,predictable,1700,0.3103244982201485
+griffin,predictable,1750,0.3103244982201485
+griffin,predictable,1800,0.3103244982201485
+griffin,predictable,1850,0.3103244982201485
+griffin,predictable,1900,0.3103244982201485
+griffin,predictable,1950,0.3103244982201485
+griffin,predictable,2000,0.3103244982201485
