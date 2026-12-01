@@ -188,7 +188,6 @@ figures/       PNGs for slides (demo/ = demo at-bat frames)
 
 ## Next steps
 
-- Partner review of code and results
 - Slides (12 min): rules → information structure → data → one count's equilibrium →
   backward induction → bots & tournament → demo → lessons & limitations
-- Rehearse; both of us speak
+
