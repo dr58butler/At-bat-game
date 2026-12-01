@@ -4,12 +4,20 @@ CSCI/CAM 688 – Game Theory & Mechanism Design, Final Project
 
 ## Summary
 
-We model a single plate appearance as a two-player, zero-sum, simultaneous-move
-game between a pitcher and a batter (Kyle Schwarber). On each pitch, the pitcher
-chooses a pitch type and location, and the batter chooses what to look for. Neither
-sees the other's choice. Payoff = the batter's expected run value. We solve each
-count's matrix game for its mixed-strategy Nash equilibrium (LP) and use backward
-induction across the 12 counts (0-0 through 3-2).
+We model a plate appearance as a two-player, zero-sum, simultaneous-move game
+between a pitcher bot and a batter bot (Kyle Schwarber). On every pitch, the pitcher
+chooses a pitch type and where to aim it, and the batter chooses what to look for.
+Neither sees the other's choice. Payoff = the batter's expected run value.
+
+We solve each count's matrix game for its mixed-strategy Nash equilibrium with linear
+programming, use backward induction across the 12 counts (0-0 through 3-2), and then
+pit several pitcher bots and batter bots against each other, including a batter that
+learns the pitcher's tendencies over time.
+
+**Main finding:** equilibrium pitching can't be exploited, and real pitch-mix habits can.
+How much mixing matters depends on the arsenal: Misiorowski's fastball is good enough
+that being predictable barely hurts him, while Eovaldi and Griffin depend on keeping
+Schwarber guessing.
 
 ## Players
 
@@ -37,47 +45,34 @@ CU = curveball, CH = changeup, FS = splitter
 | Nathan Eovaldi | 543135 |
 | Foster Griffin | 656492 |
 
-### Validation targets (Schwarber's actual 2026)
-
-Our model's simulated at-bats should land near these numbers.
+### Schwarber's actual 2026 (reference)
 
 | PA | HR | AVG / OBP / SLG | K% | BB% | Whiff% | Chase% | xwOBA |
 |---|---|---|---|---|---|---|---|
 | 701 | 45 | .232 / .354 / .503 | 31.4 | 15.0 | 33.1 | 26.1 | .364 |
 
-## Actions
+## The game
 
-**Pitcher:** pitch type × location (4 pitches × 2 locations = 8 actions)
+**Pitcher actions (8):** 4 pitch types × where he aims
 - `in_zone` = Statcast zones 1–9
 - `chase` = Statcast zones 11–14
-- (`edge` optional, add later if time allows)
 
-**Batter (3 actions):**
+**Batter actions (3):**
 - `sit_fb`: looking fastball (FF, SI, FC)
 - `sit_off`: looking offspeed (SL, ST, CU, CH, FS)
 - `take`: not swinging
 
-## Outcomes per pitch
+**Information:** both bots see only the count when choosing. The batter sees the pitch
+(type + where it landed) only after it's thrown.
 
-ball, called strike, whiff, foul, ball in play (out, 1B, 2B, 3B, HR)
-
-- Probabilities are estimated from 2026 Statcast pitch-level data (`description` and `events` columns)
-- Hitter and pitcher rates are combined with log5 / odds ratio
-- Count rules: 4 balls = walk, 3 strikes = strikeout, a 2-strike foul leaves the count unchanged
-
-## Assumptions (to test with sensitivity analysis)
-
-- Correct guess: whiff rate × 0.7
-- Wrong guess: whiff rate × 1.4
-- `take`: no swing; in_zone → called strike, chase → ball (adjust with real called-strike rates)
-- No pitch sequencing beyond the count; perfect command (pitch lands where intended)
-- Pitch types outside each pitcher's top 4 vs. LHH are dropped
+**Pitch results:** ball, called strike, whiff, foul, ball in play (out, 1B, 2B, 3B, HR).
+4 balls = walk, 3 strikes = strikeout, a 2-strike foul leaves the count unchanged.
 
 ## Run values (2026 linear weights, relative to an out)
 
-Computed as FanGraphs Guts! weight ÷ wOBAScale. Measuring everything relative to an
-out shifts game values by a constant but doesn't change the equilibrium strategies,
-because every at-bat ends in exactly one outcome.
+FanGraphs Guts! weight ÷ wOBAScale (1.238). Measuring relative to an out shifts values by
+a constant but doesn't change equilibrium strategies, because every PA ends in exactly one
+outcome. Value × 1.238 = wOBA, which is what we report.
 
 | Event | Run value |
 |---|---|
@@ -89,48 +84,111 @@ because every at-bat ends in exactly one outcome.
 | 3B | 1.29 |
 | HR | 1.66 |
 
-Source: FanGraphs Guts! 2026 (wOBAScale = 1.238; e.g., BB = 0.698 / 1.238)
+## Method
 
-## Data format (shared contract)
+1. **Data** (`pull_data.py`): every 2026 regular-season pitch for Schwarber (3,026), each
+   pitcher vs. LHH (Misiorowski 1,498, Eovaldi 1,273, Griffin 761), and league-wide data.
+2. **Outcome probabilities** (`outcomes.py`): for each pitcher × pitch × location, compute
+   swing, whiff-per-swing, foul-per-contact, called-strike-per-take, and ball-in-play mix from
+   the hitter, pitcher, and league data; shrink small samples toward league (30 pseudo-pitches);
+   combine hitter and pitcher with log5 / odds ratio; apply the batter's guess.
+3. **Solver** (`solver.py`): each count is an 8 × 3 zero-sum matrix game solved by LP
+   (pitcher minimizes, batter maximizes). Backward induction from 3-2 to 0-0; two-strike
+   counts are solved by fixed-point iteration because a foul returns to the same count.
+4. **Validation** (`validate.py`): each pitcher's real pitch mix produces realistic K/BB/wOBA,
+   confirming the outcome model.
+5. **Experiments** (`simulate.py`): equilibrium vs. real tendencies, exploiting real
+   tendencies, predictable pitcher, and tipping (batter sees the pitch).
+6. **Bots** (`bots.py`): pitcher bots (equilibrium, real tendencies, predictable) vs. batter
+   bots (equilibrium, naive, learner). The learner uses fictitious play: it tracks what the
+   pitcher throws at each count and best-responds.
+7. **Figures** (`plots.py`): slide graphics saved to `figures/`.
 
-**Outcome table** (`data/outcomes.csv`), one row per combination:
+## Assumptions (tested where possible)
 
-```
-pitcher, pitch_type, location, batter_action,
-p_ball, p_called_strike, p_whiff, p_foul, p_out, p_1B, p_2B, p_3B, p_HR
-```
+- Correct guess: whiff rate × 0.7, hit probabilities × 1.15
+- Wrong guess: whiff rate × 1.4, hit probabilities × 0.85
+- `take`: no swing; ball/strike based on real called-strike rates by location
+- **Command accuracy 70%:** an aimed pitch lands in the other location 30% of the time
+  (sensitivity checked at 60/70/80/100%)
+- Shrinkage of 30 league pseudo-pitches per cell
+- Only each pitcher's top 4 pitches vs. LHH; HBP folded into balls
+- No pitch sequencing beyond the count
 
-Each row's probabilities must sum to 1. Size: 3 pitchers × 4 pitches × 2 locations × 3 actions = 72 rows.
+## Results (70% command)
 
-**Solver output**, for each pitcher and count:
-- pitcher mixed strategy (probability per pitch type × location)
-- batter mixed strategy (probability per action)
-- game value (expected runs for the batter)
+**wOBA allowed to Schwarber:**
 
-## Repo structure
+| Scenario | Misiorowski | Eovaldi | Griffin |
+|---|---|---|---|
+| Real 2026 tendencies (by count) | .203 | .302 | .303 |
+| Real tendencies, batter exploits them | .255 | .328 | .316 |
+| **Equilibrium** | **.170** | **.249** | **.248** |
+| Predictable (always top pitch in zone) | .180 | .302 | .310 |
+| Tipping (batter sees pitch) | .179 | .285 | .281 |
 
-```
-data/        raw + processed CSVs
-src/
-  pull_data.py   Statcast download (pybaseball)
-  outcomes.py    builds outcome table
-  solver.py      LP per count + backward induction
-  simulate.py    at-bat simulator + experiments
-  plots.py       demo frames + results charts
-notebooks/   scratch work
-figures/     images for slides
-```
+**Command sensitivity (equilibrium wOBA):**
 
-## Roles
+| Command | Misiorowski | Eovaldi | Griffin |
+|---|---|---|---|
+| 100% | .126 | .221 | .200 |
+| 80% | .157 | .239 | .231 |
+| 70% | .170 | .249 | .248 |
+| 60% | .196 | .265 | .272 |
 
-- DB: `pull_data.py`, `outcomes.py`
-- Partner: `solver.py`, `simulate.py`
-- Both: `plots.py`, slides
+**Bot tournament:** the equilibrium pitcher bot holds every batter bot, including the learner
+after 2,000 at-bats, to the Nash value. The learner beats the real-tendency and predictable
+pitcher bots (up to .310 vs. predictable Griffin).
 
-## Setup
+## Limitations
+
+- Guess multipliers and command accuracy are assumed, not measured
+- Two locations only (no edge vs. heart of the zone)
+- No pitch sequencing / setup effects beyond the count
+- One hitter; some small samples (Griffin especially)
+- Perfect-command equilibrium is unrealistically strong (few walks), which is why we model command
+
+## How to run
 
 ```
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
+
+python src/pull_data.py              # download data (add --league for league data, ~30 min)
+python src/outcomes.py               # outcome table -> data/outcomes.csv
+python src/solver.py --test          # LP sanity check (should PASS)
+python src/solver.py --accuracy 0.7  # equilibrium at every count
+python src/validate.py               # real-mix validation + command sensitivity
+python src/simulate.py               # experiments
+python src/simulate.py --demo misiorowski --seed 10   # demo at-bat
+python src/bots.py                   # bot tournament + learning curves (~1 min)
+python src/plots.py                  # all figures
+python src/plots.py --demo data/demo_misiorowski_seed10.csv
 ```
+
+The processed data in `data/` is committed, so steps after `outcomes.py` run without
+re-downloading anything. `league_2026.csv` is not committed (too large).
+
+## Repo structure
+
+```
+data/          outcome tables, equilibrium results, experiments, tournament
+data/raw/      Statcast downloads (league file not committed)
+src/
+  pull_data.py   Statcast download
+  outcomes.py    outcome probabilities
+  solver.py      LP per count + backward induction + command accuracy
+  validate.py    real-mix validation, command sensitivity
+  simulate.py    experiments + demo at-bats
+  bots.py        pitcher/batter bots, tournament, learning batter
+  plots.py       slide figures
+figures/       PNGs for slides (demo/ = demo at-bat frames)
+```
+
+## Next steps
+
+- Partner review of code and results
+- Slides (12 min): rules → information structure → data → one count's equilibrium →
+  backward induction → bots & tournament → demo → lessons & limitations
+- Rehearse; both of us speak
