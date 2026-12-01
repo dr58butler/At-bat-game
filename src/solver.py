@@ -17,8 +17,9 @@ Outputs:  data/count_values.csv   value of every count, per pitcher
           data/equilibrium.csv    both players' mixed strategies at every count
 
 Usage:
-    python src/solver.py          # solve all pitchers
-    python src/solver.py --test   # check the LP on the 2x2 example from our plan
+    python src/solver.py                  # solve all pitchers, perfect command
+    python src/solver.py --accuracy 0.7   # pitcher's pitch lands where aimed 70% of the time
+    python src/solver.py --test           # check the LP on the 2x2 example from our plan
 """
 
 import argparse
@@ -79,6 +80,74 @@ def solve_matrix_game(A: np.ndarray):
 
 
 # ----------------------------------------------------------------------------
+# Command (location accuracy)
+# ----------------------------------------------------------------------------
+PROB_COLS = ["p_ball", "p_called_strike", "p_whiff", "p_foul",
+             "p_out", "p_1B", "p_2B", "p_3B", "p_HR"]
+
+
+def apply_command(outcomes: pd.DataFrame, accuracy: float = 1.0) -> pd.DataFrame:
+    """
+    The pitcher AIMS for a location; the pitch lands there with probability
+    `accuracy`, otherwise in the other location. accuracy = 1.0 is perfect command.
+    """
+    if accuracy >= 1.0:
+        return outcomes.copy()
+    idx = ["pitcher", "pitch_type", "batter_action"]
+    zone = outcomes[outcomes["location"] == "in_zone"].set_index(idx)[PROB_COLS]
+    chase = outcomes[outcomes["location"] == "chase"].set_index(idx)[PROB_COLS]
+    aim_zone = (accuracy * zone + (1 - accuracy) * chase).reset_index()
+    aim_chase = (accuracy * chase + (1 - accuracy) * zone).reset_index()
+    aim_zone["location"], aim_chase["location"] = "in_zone", "chase"
+    return pd.concat([aim_zone, aim_chase], ignore_index=True)
+
+
+# ----------------------------------------------------------------------------
+# Plate-appearance outcome rates for any pair of strategies
+# ----------------------------------------------------------------------------
+def pa_distribution(table: pd.DataFrame, pitcher_actions, strategy, max_pitches=200) -> dict:
+    """
+    Exact K / BB / ball-in-play rates for one PA.
+    table: outcome rows for one pitcher, indexed by (pitch_type, location, batter_action)
+    strategy(b, s) -> (pitcher_probs aligned with pitcher_actions, batter_probs aligned
+                       with BATTER_ACTIONS)
+    """
+    rates = dict.fromkeys(["K", "BB", "out", "1B", "2B", "3B", "HR"], 0.0)
+    mass = {(0, 0): 1.0}
+    pitches = 0.0
+    for _ in range(max_pitches):
+        new = {}
+        for (b, s), m in mass.items():
+            pitches += m
+            x, y = strategy(b, s)
+            for i, (pt, loc) in enumerate(pitcher_actions):
+                for j, act in enumerate(BATTER_ACTIONS):
+                    w = m * x[i] * y[j]
+                    if w < 1e-15:
+                        continue
+                    r = table.loc[(pt, loc, act)]
+                    for k in ["out", "1B", "2B", "3B", "HR"]:
+                        rates[k] += w * r[f"p_{k}"]
+                    if b == 3:
+                        rates["BB"] += w * r["p_ball"]
+                    else:
+                        new[(b + 1, s)] = new.get((b + 1, s), 0) + w * r["p_ball"]
+                    strike = r["p_called_strike"] + r["p_whiff"]
+                    if s == 2:
+                        rates["K"] += w * strike
+                        new[(b, s)] = new.get((b, s), 0) + w * r["p_foul"]
+                    else:
+                        new[(b, s + 1)] = new.get((b, s + 1), 0) + w * (strike + r["p_foul"])
+        mass = new
+        if sum(mass.values()) < 1e-12:
+            break
+    rv = RV_WALK * rates["BB"] + sum(RUN_VALUES[k] * rates[k] for k in RUN_VALUES)
+    rates["pitches_per_pa"] = pitches
+    rates["woba"] = rv * WOBA_SCALE
+    return rates
+
+
+# ----------------------------------------------------------------------------
 # Backward induction over counts
 # ----------------------------------------------------------------------------
 def next_value(V: dict, balls: int, strikes: int) -> float:
@@ -108,8 +177,10 @@ def payoff_matrix(table: pd.DataFrame, pitcher_actions, V: dict, b: int, s: int)
     return A
 
 
-def solve_pitcher(outcomes: pd.DataFrame, pitcher: str, tol=1e-10, max_iter=500):
-    """Solve every count for one pitcher. Returns (values, strategies, pitcher_actions)."""
+def solve_pitcher(outcomes: pd.DataFrame, pitcher: str, accuracy: float = 1.0,
+                  tol=1e-10, max_iter=500):
+    """Solve every count for one pitcher. Returns (values, strategies, pitcher_actions, table)."""
+    outcomes = apply_command(outcomes, accuracy)
     table = outcomes[outcomes["pitcher"] == pitcher].set_index(
         ["pitch_type", "location", "batter_action"])
     pitcher_actions = sorted({(pt, loc) for pt, loc, _ in table.index},
@@ -136,7 +207,7 @@ def solve_pitcher(outcomes: pd.DataFrame, pitcher: str, tol=1e-10, max_iter=500)
             V[(b, s)] = v
         strategies[(b, s)] = (x, y)
 
-    return V, strategies, pitcher_actions
+    return V, strategies, pitcher_actions, table
 
 
 # ----------------------------------------------------------------------------
@@ -150,12 +221,13 @@ def count_grid(V: dict) -> pd.DataFrame:
     return grid.round(3)
 
 
-def run_all() -> None:
+def run_all(accuracy: float = 1.0) -> None:
     outcomes = pd.read_csv(DATA / "outcomes.csv")
     value_rows, strat_rows = [], []
+    print(f"Command accuracy: {accuracy:.0%}")
 
     for pitcher in outcomes["pitcher"].unique():
-        V, strategies, actions = solve_pitcher(outcomes, pitcher)
+        V, strategies, actions, table = solve_pitcher(outcomes, pitcher, accuracy)
 
         for (b, s), v in V.items():
             value_rows.append({"pitcher": pitcher, "balls": b, "strikes": s,
@@ -184,10 +256,14 @@ def run_all() -> None:
         print("0-0 batter mix:")
         for act, p in zip(BATTER_ACTIONS, y):
             print(f"  {act:8s} {p:6.1%}")
+        r = pa_distribution(table, actions, lambda b, s: strategies[(b, s)])
+        print(f"Equilibrium PA rates: K {r['K']:.1%}  BB {r['BB']:.1%}  HR {r['HR']:.1%}"
+              f"  pitches/PA {r['pitches_per_pa']:.2f}")
 
-    pd.DataFrame(value_rows).to_csv(DATA / "count_values.csv", index=False)
-    pd.DataFrame(strat_rows).to_csv(DATA / "equilibrium.csv", index=False)
-    print("\nSaved data/count_values.csv and data/equilibrium.csv")
+    suffix = "" if accuracy >= 1.0 else f"_acc{round(accuracy * 100)}"
+    pd.DataFrame(value_rows).to_csv(DATA / f"count_values{suffix}.csv", index=False)
+    pd.DataFrame(strat_rows).to_csv(DATA / f"equilibrium{suffix}.csv", index=False)
+    print(f"\nSaved data/count_values{suffix}.csv and data/equilibrium{suffix}.csv")
     print("Reference: Schwarber's actual 2026 xwOBA = .364")
 
 
@@ -206,5 +282,7 @@ def run_test() -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--test", action="store_true")
+    parser.add_argument("--accuracy", type=float, default=1.0,
+                        help="probability a pitch lands in the location the pitcher aims for")
     args = parser.parse_args()
-    run_test() if args.test else run_all()
+    run_test() if args.test else run_all(args.accuracy)
