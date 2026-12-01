@@ -15,25 +15,46 @@ induction across the 12 counts (0-0 through 3-2).
 
 **Hitter:** Kyle Schwarber (PHI, bats L)
 
-| Pitcher | Throws | Pitch types (Statcast codes) |
-|---|---|---|
-| Jacob Misiorowski (MIL) | R | FF, SL, CU  <!-- TODO: confirm top 3 by usage on Savant --> |
-| Nathan Eovaldi (TEX) | R | FS, FF, FC  <!-- TODO: confirm --> |
-| Foster Griffin (WSH) | L | FC, ?, ?  <!-- TODO: fill in top 3 --> |
+Each pitcher uses his 4 most-used pitches **vs. left-handed hitters** (2026, Baseball Savant).
+
+| Pitcher | Throws | Pitch types | Usage vs. LHH (%) | Identity |
+|---|---|---|---|---|
+| Jacob Misiorowski (MIL) | R | FF, FC, CU, SL | 64 / 15 / 14 / 6 | Overpowering elite fastball |
+| Nathan Eovaldi (TEX) | R | FS, FC, CU, FF | 41 / 23 / 22 / 14 | Offspeed first (splitter + curve) |
+| Foster Griffin (CLE) | L | ST, FC, SI, FF | 28 / 25 / 20 / 16 | Three fastball shapes + sweeper |
+
+Share of fastballs (FF/FC/SI) vs. LHH: Misiorowski 79%, Griffin 61%, Eovaldi 37%.
 
 Pitch codes: FF = four-seam, SI = sinker, FC = cutter, SL = slider, ST = sweeper,
 CU = curveball, CH = changeup, FS = splitter
 
+### MLBAM IDs
+
+| Player | ID |
+|---|---|
+| Kyle Schwarber | 656941 |
+| Jacob Misiorowski | 694819 |
+| Nathan Eovaldi | 543135 |
+| Foster Griffin | 656492 |
+
+### Validation targets (Schwarber's actual 2026)
+
+Our model's simulated at-bats should land near these numbers.
+
+| PA | HR | AVG / OBP / SLG | K% | BB% | Whiff% | Chase% | xwOBA |
+|---|---|---|---|---|---|---|---|
+| 701 | 45 | .232 / .354 / .503 | 31.4 | 15.0 | 33.1 | 26.1 | .364 |
+
 ## Actions
 
-**Pitcher:** pitch type × location
+**Pitcher:** pitch type × location (4 pitches × 2 locations = 8 actions)
 - `in_zone` = Statcast zones 1–9
 - `chase` = Statcast zones 11–14
 - (`edge` optional, add later if time allows)
 
-**Batter:**
+**Batter (3 actions):**
 - `sit_fb`: looking fastball (FF, SI, FC)
-- `sit_off`: looking offspeed (everything else)
+- `sit_off`: looking offspeed (SL, ST, CU, CH, FS)
 - `take`: not swinging
 
 ## Outcomes per pitch
@@ -50,20 +71,25 @@ ball, called strike, whiff, foul, ball in play (out, 1B, 2B, 3B, HR)
 - Wrong guess: whiff rate × 1.4
 - `take`: no swing; in_zone → called strike, chase → ball (adjust with real called-strike rates)
 - No pitch sequencing beyond the count; perfect command (pitch lands where intended)
+- Pitch types outside each pitcher's top 4 vs. LHH are dropped
 
-## Run values (linear weights)
+## Run values (2026 linear weights, relative to an out)
 
-<!-- TODO: replace with 2026 values from FanGraphs Guts! page -->
+Computed as FanGraphs Guts! weight ÷ wOBAScale. Measuring everything relative to an
+out shifts game values by a constant but doesn't change the equilibrium strategies,
+because every at-bat ends in exactly one outcome.
 
 | Event | Run value |
 |---|---|
-| Out / K | -0.27 |
-| BB | 0.31 |
-| HBP | 0.33 |
-| 1B | 0.47 |
-| 2B | 0.78 |
-| 3B | 1.05 |
-| HR | 1.40 |
+| Out / K | 0 |
+| BB | 0.56 |
+| HBP | 0.59 |
+| 1B | 0.72 |
+| 2B | 1.02 |
+| 3B | 1.29 |
+| HR | 1.66 |
+
+Source: FanGraphs Guts! 2026 (wOBAScale = 1.238; e.g., BB = 0.698 / 1.238)
 
 ## Data format (shared contract)
 
@@ -74,7 +100,7 @@ pitcher, pitch_type, location, batter_action,
 p_ball, p_called_strike, p_whiff, p_foul, p_out, p_1B, p_2B, p_3B, p_HR
 ```
 
-Each row's probabilities must sum to 1.
+Each row's probabilities must sum to 1. Size: 3 pitchers × 4 pitches × 2 locations × 3 actions = 72 rows.
 
 **Solver output**, for each pitcher and count:
 - pitcher mixed strategy (probability per pitch type × location)
